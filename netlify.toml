@@ -1,0 +1,11 @@
+# Netlify build + SPA routing for the Órale PWA.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Client-side routing: every path serves index.html so deep links (e.g. /scenario/cafe-order)
+# don't 404 on refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
